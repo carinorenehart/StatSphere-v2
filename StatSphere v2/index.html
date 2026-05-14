@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Statsphere - Professional roster manager for teams and tournaments">
+    <meta name="theme-color" content="#08101f">
+    <meta name="author" content="Renhart Cariño">
+    <title>Statsphere - Professional Roster Manager</title>
+    
+    
+    
+    <!-- Modern font loading -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/icons/favicon.png?v=1">
+    <link rel="apple-touch-icon" href="assets/icons/favicon.png?v=1">
+    <meta name="msapplication-TileColor" content="#08101f">
+    
+    <!-- PWA support -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+    <header>
+
+    <nav class="glass-nav" role="navigation">
+
+        <div class="nav-left">
+
+            <img src="assets/icons/favicon.png" alt="Statsphere Logo" class="logo-image">
+            <div class="logo-text">
+                <span class="logo-title">STATSPHERE</span>
+                <span class="logo-subtitle">Tournament Manager</span>
+            </div>
+
+        </div>
+
+        <button class="mobile-toggle" id="mobileToggle">
+            ☰
+        </button>
+
+        <div class="nav-center" id="navLinks">
+
+            <button class="nav-btn active" data-view="home"
+                onclick="loadPanel('home')">
+
+                <span class="nav-icon">🏠</span>
+                <span>Home</span>
+
+                <div class="nav-glow"></div>
+            </button>
+
+            <button class="nav-btn" data-view="about"
+                onclick="loadPanel('about')">
+
+                <span class="nav-icon">✨</span>
+                <span>About</span>
+
+                <div class="nav-glow"></div>
+            </button>
+
+            <button class="nav-btn" data-view="dashboard"
+                onclick="loadPanel('dashboard')">
+
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+
+                <div class="nav-glow"></div>
+            </button>
+
+            <button class="nav-btn" data-view="bracket"
+                onclick="loadPanel('bracket')">
+
+                <span class="nav-icon">🏆</span>
+                <span>Bracket</span>
+
+                <div class="nav-glow"></div>
+            </button>
+
+            <button class="nav-btn" data-view="tournament"
+                onclick="loadPanel('tournament')">
+
+                <span class="nav-icon">🎯</span>
+                <span>Tournament</span>
+
+                <div class="nav-glow"></div>
+            </button>
+
+        </div>
+
+        <div class="nav-user">
+
+            <div class="user-avatar">
+                RC
+            </div>
+
+            <div class="user-info">
+                <span class="user-label">Developer</span>
+                <span class="user-name">Renhart Cariño</span>
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+    <main role="main">
+        <!-- MAIN CONTENT PANEL -->
+        <div id="main-content" class="main-panel">
+            <!-- Dynamic content will be loaded here -->
+        </div>
+    </main>
+
+    <footer role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Statsphere</h3>
+                <p class="footer-text">Professional tournament and roster management system for modern sports teams.</p>
+                <div class="footer-links">
+                    <a href="#" onclick="loadPanel('about')" class="footer-link">About</a>
+                    <a href="#" onclick="loadPanel('dashboard')" class="footer-link">Dashboard</a>
+
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Actions</h3>
+                <div class="footer-links">
+                    <a href="#" onclick="loadPanel('create-team')" class="footer-link">Add Team</a>
+                    <a href="#" onclick="loadPanel('create-player')" class="footer-link">Add Athlete</a>
+                    <a href="#" onclick="loadPanel('tournament')" class="footer-link">View Stats</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Data Management</h3>
+                <div class="footer-links">
+                    <a href="#" onclick="exportData()" class="footer-link">Export Data</a>
+                    <a href="#" onclick="importData()" class="footer-link">Import Data</a>
+                    <a href="#" onclick="clearAllData()" class="footer-link">Clear All</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Version</h3>
+                <p class="footer-text">v1.0.0</p>
+                <p class="footer-text">Built by Renhart Cariño</p>
+                <div class="footer-links">
+                    <a href="https://github.com" target="_blank" class="footer-link" rel="noopener">GitHub</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Statsphere. All rights reserved.</p>
+            <p class="footer-text">Built with HTML5, CSS3, and JavaScript ES2023+</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript files in single js folder -->
+    <script src="js/user.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/teams.js"></script>
+    <script src="js/players.js"></script>
+    <script src="js/tournament.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Initialize app when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                console.log('DOM loaded, initializing app...');
+                if (typeof loadPanel === 'function') {
+                    loadPanel('home');
+                }
+            });
+        } else {
+            console.log('DOM already loaded, initializing app...');
+            if (typeof loadPanel === 'function') {
+                loadPanel('home');
+            }
+        }
+        const mobileToggle = document.getElementById("mobileToggle");
+const navLinks = document.getElementById("navLinks");
+
+mobileToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+});
+    </script>
+</body>
+</html>
